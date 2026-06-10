@@ -448,9 +448,20 @@ void interface_airport_disassociate(interface_t iface) {
 }
 
 void save_config(const char* config_path, const char* if_name, const ether_addr_t* ether) {
+    char dir[PATH_MAX];
+    strlcpy(dir, config_path, sizeof(dir));
+    char* slash = strrchr(dir, '/');
+    if (slash) {
+        *slash = '\0';
+        if (mkdir(dir, 0755) != 0 && errno != EEXIST) {
+            fprintf(stderr, ERROR "Failed to create directory %s: %s\n", dir, strerror(errno));
+            exit(errno);
+        }
+    }
+
     FILE* f = fopen(config_path, "w");
     if (!f) {
-        PERROR();
+        fprintf(stderr, ERROR "Failed to open %s: %s\n", config_path, strerror(errno));
         exit(errno);
     }
     fprintf(f, "# macchanger configuration\n");

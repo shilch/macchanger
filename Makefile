@@ -19,6 +19,7 @@ macchanger: macchanger.m
 .PHONY: install
 install: macchanger
 	mkdir -p $(prefix)/bin
+	mkdir -p $(prefix)/etc
 	cp ./macchanger $(prefix)/bin/macchanger
 
 .PHONY: clean
